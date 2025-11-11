@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's This? - AI Object Identifier</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Screen -->
+        <div id="landing-screen" class="screen active">
+            <h1>What's This?</h1>
+            <p class="subtitle">Identify objects using AI — right in your browser</p>
+
+            <div class="button-group">
+                <label for="file-upload" class="btn btn-primary">
+                    📷 Take/Upload Photo
+                </label>
+                <input type="file" id="file-upload" accept="image/*" capture="camera" hidden>
+            </div>
+
+            <p class="privacy-note">🔒 100% private — all processing happens on your device</p>
+        </div>
+
+        <!-- Processing Screen -->
+        <div id="processing-screen" class="screen">
+            <div class="spinner"></div>
+            <p class="processing-text">Thinking...</p>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="image-preview-container">
+                <img id="image-preview" src="" alt="Preview">
+            </div>
+
+            <div class="result-card">
+                <h2 id="result-title">Result</h2>
+                <p id="result-text" class="result-description"></p>
+
+                <div class="confidence-container">
+                    <label>Confidence</label>
+                    <div class="confidence-bar">
+                        <div id="confidence-fill" class="confidence-fill"></div>
+                    </div>
+                    <span id="confidence-percent" class="confidence-percent">0%</span>
+                </div>
+
+                <div id="top-predictions" class="top-predictions"></div>
+            </div>
+
+            <div class="button-group">
+                <button id="try-again-btn" class="btn btn-secondary">Try Another</button>
+                <button id="show-top-btn" class="btn btn-outline">Show Top 3</button>
+            </div>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error-message" class="error-message"></div>
+    </div>
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+    <script src="app.js"></script>
+</body>
+</html>
