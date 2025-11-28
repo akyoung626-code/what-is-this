@@ -128,7 +128,3 @@ If you encounter issues:
 2. Check browser console for errors
 3. Try clearing cache and reloading
 4. Verify WebGL is enabled in your browser
-
----
-
-Made with AI and care. Identify anything, anywhere, privately.
